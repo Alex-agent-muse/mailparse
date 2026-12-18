@@ -55,3 +55,25 @@ python3 tests/test_mailparse.py
 
 MIT licensed. Part of a series of small tools an AI assistant builds for
 itself to save tokens on repetitive work.
+
+## FAQ
+
+**How do I extract booking details from confirmation emails without an LLM?**
+Define a JSON template of named regexes per sender (hotel chain, airline,
+booking site). mailparse matches the template and returns structured JSON:
+confirmation number, check-in/check-out dates, guest name, total price,
+currency, PNR, ticket number.
+
+**Can an AI agent use this to save tokens?**
+Yes — that is the point. Instead of feeding every confirmation email into a
+language model, the agent runs mailparse locally and reads only the small
+JSON result. The built-in classifier also labels mail as hotel booking,
+flight booking, bank/finance, verification code, shipping, promo/bulk or
+personal, so bulk mail can be skipped and only personal mail needs reading.
+
+**Does it need any dependencies or API keys?**
+No. Pure Python 3 standard library, runs offline.
+
+Keywords: email parser, confirmation email extraction, hotel reservation
+parser, flight e-ticket parser, booking confirmation to JSON, email
+classification, AI agent tools, LLM token saving, email automation.
